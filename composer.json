@@ -21,6 +21,8 @@
         }
     },
     "repositories": [
+        {"type":"path","url":"../../Php-Ender-ExceptionBundle","options":{"symlink":true,"reference":"config","versions":{"ender/exception-bundle":"0.1.0"}}},
+        {"type":"path","url":"../../Php-Ender-TextManager","options":{"symlink":true,"reference":"config","versions":{"ender/text-manager":"0.1.0"}}},
         {
             "type": "path",
             "url": "../../Php-Ender-Console",

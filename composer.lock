@@ -4,7 +4,7 @@
     "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
     "This file is @generated automatically"
   ],
-  "content-hash": "02bb719bb18faeb811b04ac76d1fd689",
+  "content-hash": "a415c79df85a0d477b8de7c6c05b4193",
   "packages": [
     {
       "name": "ender/application",
@@ -12,18 +12,21 @@
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-Application",
-        "reference": "e633ff1df8d77fbaa4f7b0d0b53a80dd22952041"
+        "reference": "08283878abcf41496fbc5b3567e0c19318c6771e"
       },
       "require": {
         "ender/console": "^0.1",
         "ender/dependency-injection": "^0.1",
         "ender/dotenv": "^0.1",
+        "ender/exception-bundle": "^0.1",
         "ender/runtime": "^0.1",
+        "ender/storage": "^0.1.0-alpha.18.2",
         "ender/storage-config": "^0.1",
+        "ender/text-manager": "^0.1",
         "php": "^8.4"
       },
       "require-dev": {
-        "ender/webapp": "^0.1",
+        "ender/webapp": "^0.1.0-alpha.18",
         "phpunit/phpunit": "^13.4"
       },
       "suggest": {
@@ -32,8 +35,8 @@
         "ender/framework-bundle": "AbstractController helpers, automatically scoped by RouteLoader",
         "ender/http-kernel": "Required for API applications and RouteLoader",
         "ender/recipes": "Declarative package configuration recipes",
-        "ender/webapp": "Required for WebKernel",
-        "ext-yaml": "Optional YAML application configuration"
+        "ender/webapp": "Required for WebKernel (0.1.0-alpha.18 or later)",
+        "ext-yaml": "Optional YAML application configuration and translation catalogs"
       },
       "type": "library",
       "autoload": {
@@ -61,9 +64,10 @@
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-Config",
-        "reference": "065c01151f01f2760a2bd1ed16efea9ff9ebccd7"
+        "reference": "708cb77c4132cd5451313940fdaf82916f5596a2"
       },
       "require": {
+        "galactic-shrine/translation-contracts": "^0.1",
         "php": "^8.4"
       },
       "suggest": {
@@ -97,7 +101,7 @@
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-Console",
-        "reference": "0b3c6b6edc23cda05cbac65a1c920375a5f09fd1"
+        "reference": "5f70a566eaf5b705f567636cfd8600ce61c488c5"
       },
       "require": {
         "galactic-shrine/translation-contracts": "^0.1",
@@ -130,9 +134,10 @@
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-DependencyInjection",
-        "reference": "a9b950d13d58f3f1155720c2a406dd7aefb4d669"
+        "reference": "615107c5979d87bfff9291b9644813bbe3b69b91"
       },
       "require": {
+        "galactic-shrine/translation-contracts": "^0.1",
         "php": "^8.4"
       },
       "type": "library",
@@ -162,9 +167,10 @@
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-DotEnv",
-        "reference": "d9609222dc403a4909879024259deebb2c76eb41"
+        "reference": "5bdf0268198258ed0e4232c6508a01d1117bea3e"
       },
       "require": {
+        "galactic-shrine/translation-contracts": "^0.1",
         "php": "^8.4"
       },
       "type": "library",
@@ -189,12 +195,46 @@
       }
     },
     {
+      "name": "ender/exception-bundle",
+      "version": "0.1.0",
+      "dist": {
+        "type": "path",
+        "url": "../../Php-Ender-ExceptionBundle",
+        "reference": "d97a64c6ba477e5c1a708e0df38616755af1cd73"
+      },
+      "require": {
+        "ender/text-manager": "^0.1",
+        "galactic-shrine/translation-contracts": "^0.1",
+        "php": "^8.4"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "GalacticShrine\\Ender\\ExceptionBundle\\": ""
+        }
+      },
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "authors": [
+        {
+          "name": "Damien James Ramon",
+          "email": "kizuna@galactic-shrine.com"
+        }
+      ],
+      "description": "Localized exception messages for independent Ender applications",
+      "transport-options": {
+        "symlink": true,
+        "relative": true
+      }
+    },
+    {
       "name": "ender/runtime",
       "version": "0.1.0",
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-Runtime",
-        "reference": "2b669037c051a9e78819887a7640d5692f536145"
+        "reference": "097c5b8e73b22890bce0692b1c60e93256072f75"
       },
       "require": {
         "ender/dependency-injection": "^0.1",
@@ -228,9 +268,10 @@
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-Storage",
-        "reference": "5137e695cd63d7b6a61f413ea54032a5652d1598"
+        "reference": "711c18a107fe9e090ef9e7b48b71b4b0a53fab08"
       },
       "require": {
+        "galactic-shrine/translation-contracts": "^0.1",
         "php": "^8.4"
       },
       "suggest": {
@@ -259,7 +300,7 @@
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-StorageConfig",
-        "reference": "05d90be4df9217995e5ad2dcbb1c6925f6cbe535"
+        "reference": "600aad12ac0644e5d4cbd7467c46231d6a20a1fc"
       },
       "require": {
         "ender/config": "^0.1",
@@ -287,7 +328,7 @@
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-StorageMigration",
-        "reference": "7936dd5726d7d51dc6abab8dc6341ffb10ebbd01"
+        "reference": "18061abf79375775efeac83863a829973b3d344e"
       },
       "require": {
         "ender/storage": "^0.1",
@@ -317,12 +358,50 @@
       }
     },
     {
+      "name": "ender/text-manager",
+      "version": "0.1.0",
+      "dist": {
+        "type": "path",
+        "url": "../../Php-Ender-TextManager",
+        "reference": "7e7350df89ec2f6adc6f965fcfc0b6896f43b5fe"
+      },
+      "require": {
+        "galactic-shrine/translation-contracts": "^0.1",
+        "php": "^8.4"
+      },
+      "suggest": {
+        "ext-dom": "XML and XLIFF translation catalogs",
+        "ext-intl": "ICU formatting and pluralization in YAML translations",
+        "ext-yaml": "YAML and YML translation catalogs"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "GalacticShrine\\Ender\\TextManager\\": ""
+        }
+      },
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "authors": [
+        {
+          "name": "Damien James Ramon",
+          "email": "kizuna@galactic-shrine.com"
+        }
+      ],
+      "description": "Standalone multilingual text catalogs with JSON, YAML, XML and XLIFF support",
+      "transport-options": {
+        "symlink": true,
+        "relative": true
+      }
+    },
+    {
       "name": "galactic-shrine/translation-contracts",
       "version": "0.1.0",
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-TranslationContracts",
-        "reference": "0ca37d0ae820bbfe98eefdb92d215fa0b7d8f395"
+        "reference": "d1c338ce4f2c108a0e7047e1c935c640c437875e"
       },
       "require": {
         "php": "^8.4"
@@ -433,7 +512,7 @@
       "dist": {
         "type": "path",
         "url": "../../Php-Ender-Recipes",
-        "reference": "8a285934a4d899985d7f155ecb4c9c0c74a5dc68"
+        "reference": "e9d47e16b113da10369c261d90597e90bb0172c6"
       },
       "require": {
         "composer/semver": "^3.4",
@@ -466,5 +545,5 @@
     "ext-pdo_sqlite": "*"
   },
   "platform-dev": {},
-  "plugin-api-version": "2.9.0"
+  "plugin-api-version": "2.11.0"
 }
